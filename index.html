@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<head>
+  <link href='styles/bootstrap.min.css' rel='stylesheet' type='text/css'>
+  <link href='styles/datepicker.min.css' rel='stylesheet' type='text/css'>
+  <link href='styles/bootstrap-switch.css' rel='stylesheet' type='text/css'>
+  <link href='styles/bootstrap-multiselect.min.css' rel='stylesheet' type='text/css'>
+  <link href='styles/styles.css' rel='stylesheet' type='text/css'>
+  <script src='scripts/jquery.min.js' type='text/javascript'></script>
+  <script src='scripts/bootstrap.min.js' type='text/javascript'></script>
+  <script src='scripts/bootstrap-datepicker.min.js' type='text/javascript'></script>
+  <script src='scripts/bootstrap-switch.min.js' type='text/javascript'></script>
+  <script src='scripts/bootstrap-multiselect.min.js' type='text/javascript'></script>
+  <script src='scripts/scripts.js' type='text/javascript'></script>
+</head>
+<body>
+  <div class='container'>
+    <div class='panel panel-primary dialog-panel'>
+      <div class='panel-heading'>
+        <h1>Estad&iacute;a en el predio de descanso "La Armon&iacute;a" - Reservas</h1>
+      </div>
+      <div class='panel-body'>
+	    <div class="alert alert-info" role="alert">
+          Los campos marcados con asterisco (*) son obligatorios
+        </div>
+        <form class='form-horizontal' role='form' action="reserved.html">
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_accomodation'>Alojamiento</label>
+            <div class='col-md-2'>
+              <select class='form-control' id='id_accomodation'>
+                <option>Departamento</option>
+                <option>Caba&ntilde;a</option>
+                <option>Habitaci&oacute;n simple</option>
+              </select>
+            </div>
+          </div>
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_title'>Nombre</label>
+            <div class='col-md-2'>
+                <input class='form-control' id='id_first_name' type='text'>
+            </div>
+          </div>
+		  <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_title'>Apellido (*)</label>
+            <div class='col-md-2'>
+                <input class='form-control' id='id_last_name' type='text' required>
+            </div>
+          </div>
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_adults'>Cantidad de acompa&ntilde;antes (*)</label>
+            <div class='col-md-8'>
+              <div class='col-md-2'>
+                <div class='form-group internal'>
+                  <input class='form-control col-md-8' id='id_adults' placeholder='Adultos' type='number' required>
+                </div>
+              </div>
+              <div class='col-md-3 indent-small'>
+                <div class='form-group internal'>
+                  <input class='form-control' id='id_children' placeholder='2-17 A&ntilde;os' type='number' required>
+                </div>
+              </div>
+              <div class='col-md-3 indent-small'>
+                <div class='form-group internal'>
+                  <input class='form-control' id='id_children_free' placeholder='&lt; 2 A&ntilde;os' type='number' required>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_email'>Correo electr&oacute;nico (*)</label>
+            <div class='col-md-6'>
+              <div class='form-group'>
+                <div class='col-md-11'>
+                  <input class='form-control' id='id_email' placeholder='E-mail' type='text'>
+                </div>
+              </div>
+              <div class='form-group internal'>
+                <div class='col-md-11'>
+                  <input class='form-control' id='id_phone' placeholder='Tel/Cel' type='text'>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_checkin'>Checkin (*)</label>
+            <div class='col-md-8'>
+              <div class='col-md-3'>
+                <div class='form-group internal input-group'>
+                  <input class='form-control datepicker' id='id_checkin' required>
+                  <span class='input-group-addon'>
+                    <i class='glyphicon glyphicon-calendar'></i>
+                  </span>
+                </div>
+              </div>
+              <label class='control-label col-md-2' for='id_checkout'>Checkout (*)</label>
+              <div class='col-md-3'>
+                <div class='form-group internal input-group'>
+                  <input class='form-control datepicker' id='id_checkout' required>
+                  <span class='input-group-addon'>
+                    <i class='glyphicon glyphicon-calendar'></i>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_equipment'>Medio de transporte</label>
+            <div class='col-md-8'>
+              <div class='col-md-3'>
+                <div class='form-group internal'>
+                  <select class='form-control' id='id_equipment'>
+                    <option>Sin veh&iacute;culo propio</option>
+                    <option>Motocicleta</option>
+                    <option>Autom&oacute;vil</option>
+                    <option>Camioneta</option>
+                    <option>Motorhome</option>
+                  </select>
+                </div>
+              </div>
+              <div class='col-md-9'>
+                <div class='form-group internal'>
+                  <label class='control-label col-md-3' for='id_slide'>Requiere cochera</label>
+                  <div class='make-switch' data-off-label='NO' data-on-label='YES' id='id_slide_switch'>
+                    <input id='id_slide' type='checkbox' value='chk_hydro'>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_service'>Instalaciones a utilizar</label>
+            <div class='col-md-8'>
+              <select class='multiselect' id='id_service' multiple='multiple'>
+                <option value='hydro'>Hidromasaje</option>
+                <option value='sauna'>Sauna</option>
+                <option value='pool'>Piscina</option>
+				<option value='gim'>Gimnasio</option>
+              </select>
+            </div>
+          </div>
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_pets'>&iquest;Llevar&aacute; mascotas?</label>
+            <div class='col-md-8'>
+              <div class='make-switch' data-off-label='NO' data-on-label='YES' id='id_pets_switch'>
+                <input id='id_pets' type='checkbox' value='chk_pet'>
+              </div>
+            </div>
+          </div>
+          <div class='form-group'>
+            <label class='control-label col-md-2 col-md-offset-2' for='id_comments'>Informaci&oacute;n adicional</label>
+            <div class='col-md-6'>
+              <textarea class='form-control' id='id_comments' placeholder='Comentarios e indicaciones en general' rows='3'></textarea>
+            </div>
+          </div>
+		  <center>
+          <div class='form-group'>
+            <div class='col-md-3'>
+              <button class='btn-lg btn-primary' type='submit'>Solicitar reserva</button>
+            </div>
+			<div class='col-md-offset-1 col-md-3'>
+              <button class='btn-lg btn-primary' data-toggle="modal" data-target="#exampleModal">Consultar disponibilidad</button>
+            </div>
+            <div class='col-md-offset-2 col-md-3'>
+              <button class='btn-lg btn-danger' onclick="window.location.href='index.html'">Cancelar</button>
+            </div>
+          </div>
+		  <br/>
+		  <div class="well well-sm">Versi&oacute;n 1.42.7</div>
+		  </center>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Disponibilidad de alojamiento</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+		<div class="container">
+			<div class="row">
+				<div class="col-md">
+					<label class='control-label' for='accomodation_query'>Clase de alojamiento</label>
+				</div>
+				<div class="col-md">
+				  <select class='form-control' id='accomodation_query' onchange="evaluateButton()">
+					<option value=""></option>
+					<option value="1">Departamento</option>
+					<option value="2">Caba&ntilde;a</option>
+					<option value="3">Habitaci&oacute;n simple</option>
+				  </select>
+				</div>
+			</div>
+		</div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-primary" id='get_availability' onclick="window.location.href='error.html'">Obtener disponibilidad</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
